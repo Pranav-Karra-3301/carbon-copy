@@ -1,10 +1,21 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, forwardRef, ComponentPropsWithoutRef } from 'react';
 import { cn } from '../../utils';
-import styles from './FormSection.module.css';
 
-export interface FormSectionProps {
+export interface FormSectionClassNames {
+  section?: string;
+  header?: string;
+  headerContent?: string;
+  sectionNumber?: string;
+  title?: string;
+  titleSuffix?: string;
+  collapseIcon?: string;
+  description?: string;
+  content?: string;
+}
+
+export interface FormSectionProps extends Omit<ComponentPropsWithoutRef<'section'>, 'title' | 'children'> {
   title?: React.ReactNode;
   children: React.ReactNode;
   sectionNumber?: string | number;
@@ -23,11 +34,10 @@ export interface FormSectionProps {
   description?: React.ReactNode;
   /** Whether to attach to adjacent sections (no margin) */
   attached?: boolean;
-  className?: string;
-  id?: string;
+  classNames?: FormSectionClassNames;
 }
 
-export const FormSection: React.FC<FormSectionProps> = ({
+export const FormSection = forwardRef<HTMLElement, FormSectionProps>(({
   title,
   children,
   sectionNumber,
@@ -43,8 +53,10 @@ export const FormSection: React.FC<FormSectionProps> = ({
   description,
   attached = false,
   className,
+  classNames,
   id,
-}) => {
+  ...props
+}, ref) => {
   const [isCollapsed, setIsCollapsed] = useState(defaultCollapsed);
 
   const handleToggle = () => {
@@ -60,51 +72,57 @@ export const FormSection: React.FC<FormSectionProps> = ({
     }
   };
 
-  const borderClass =
-    bordered === true
-      ? styles.bordered
-      : bordered === 'top'
-        ? styles.borderedTop
-        : bordered === 'bottom'
-          ? styles.borderedBottom
-          : bordered === 'sides'
-            ? styles.borderedSides
-            : bordered === 'none'
-              ? ''
-              : '';
+  const getBorderClass = () => {
+    if (bordered === true) return 'cc-form-section--bordered';
+    if (bordered === 'top') return 'cc-form-section--bordered-top';
+    if (bordered === 'bottom') return 'cc-form-section--bordered-bottom';
+    if (bordered === 'sides') return 'cc-form-section--bordered-sides';
+    return '';
+  };
 
   return (
     <section
+      ref={ref}
       id={id}
       className={cn(
-        styles.formSection,
-        styles[`bg${background.charAt(0).toUpperCase() + background.slice(1)}`],
-        styles[`padding${padding.charAt(0).toUpperCase() + padding.slice(1)}`],
-        styles[`borderWeight${borderWeight.charAt(0).toUpperCase() + borderWeight.slice(1)}`],
-        borderClass,
-        attached && styles.attached,
-        className
+        'cc-form-section',
+        `cc-form-section--bg-${background}`,
+        `cc-form-section--padding-${padding}`,
+        `cc-form-section--border-weight-${borderWeight}`,
+        getBorderClass(),
+        attached && 'cc-form-section--attached',
+        className,
+        classNames?.section
       )}
+      {...props}
     >
       {title && headerVariant !== 'none' && (
         <header
-          className={cn(styles.header, styles[headerVariant])}
+          className={cn(
+            'cc-form-section__header',
+            `cc-form-section__header--${headerVariant}`,
+            classNames?.header
+          )}
           onClick={handleToggle}
           onKeyDown={handleKeyDown}
           role={collapsible ? 'button' : undefined}
           aria-expanded={collapsible ? !isCollapsed : undefined}
           tabIndex={collapsible ? 0 : undefined}
         >
-          <span className={styles.headerContent}>
+          <span className={cn('cc-form-section__header-content', classNames?.headerContent)}>
             {sectionNumber !== undefined && (
-              <span className={styles.sectionNumber}>{sectionNumber}.</span>
+              <span className={cn('cc-form-section__section-number', classNames?.sectionNumber)}>{sectionNumber}.</span>
             )}
-            <span className={styles.title}>{title}</span>
-            {titleSuffix && <span className={styles.titleSuffix}>{titleSuffix}</span>}
+            <span className={cn('cc-form-section__title', classNames?.title)}>{title}</span>
+            {titleSuffix && <span className={cn('cc-form-section__title-suffix', classNames?.titleSuffix)}>{titleSuffix}</span>}
           </span>
           {collapsible && (
             <span
-              className={cn(styles.collapseIcon, isCollapsed && styles.collapsed)}
+              className={cn(
+                'cc-form-section__collapse-icon',
+                isCollapsed && 'cc-form-section__collapse-icon--collapsed',
+                classNames?.collapseIcon
+              )}
               aria-hidden="true"
             >
               ▼
@@ -112,12 +130,13 @@ export const FormSection: React.FC<FormSectionProps> = ({
           )}
         </header>
       )}
-      {description && <div className={styles.description}>{description}</div>}
+      {description && <div className={cn('cc-form-section__description', classNames?.description)}>{description}</div>}
       <div
         className={cn(
-          styles.content, 
-          isCollapsed && styles.hidden,
-          contentPadding && styles[`contentPadding${contentPadding.charAt(0).toUpperCase() + contentPadding.slice(1)}`]
+          'cc-form-section__content',
+          isCollapsed && 'cc-form-section__content--hidden',
+          contentPadding && `cc-form-section__content--padding-${contentPadding}`,
+          classNames?.content
         )}
         aria-hidden={isCollapsed}
       >
@@ -125,6 +144,6 @@ export const FormSection: React.FC<FormSectionProps> = ({
       </div>
     </section>
   );
-};
+});
 
 FormSection.displayName = 'FormSection';

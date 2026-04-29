@@ -1,38 +1,53 @@
 'use client';
 
-import React, { forwardRef, useId } from 'react';
+import React, { forwardRef, useId, ComponentPropsWithoutRef } from 'react';
 import { cn } from '../../utils';
-import styles from './FormField.module.css';
 
-export interface FormFieldProps {
+export interface FormFieldClassNames {
+  root?: string;
   label?: string;
-  type?: 'text' | 'number' | 'date' | 'email' | 'tel' | 'password';
-  placeholder?: string;
-  value?: string | number;
-  defaultValue?: string | number;
-  onChange?: (value: string, event: React.ChangeEvent<HTMLInputElement>) => void;
-  onBlur?: (event: React.FocusEvent<HTMLInputElement>) => void;
-  onFocus?: (event: React.FocusEvent<HTMLInputElement>) => void;
-  disabled?: boolean;
-  readOnly?: boolean;
-  required?: boolean;
-  name?: string;
+  required?: string;
+  inputWrapper?: string;
+  input?: string;
   helperText?: string;
+  errorText?: string;
+}
+
+export interface FormFieldProps extends Omit<ComponentPropsWithoutRef<'input'>, 'onChange' | 'size'> {
+  /** Label text */
+  label?: string;
+  /** Input type */
+  type?: 'text' | 'number' | 'date' | 'email' | 'tel' | 'password' | 'search' | 'url';
+  /** Controlled value */
+  value?: string | number;
+  /** Default value for uncontrolled mode */
+  defaultValue?: string | number;
+  /** Callback when value changes */
+  onChange?: (value: string, event: React.ChangeEvent<HTMLInputElement>) => void;
+  /** Helper text displayed below input */
+  helperText?: string;
+  /** Error state - boolean or error message string */
   error?: boolean | string;
-  size?: 'xs' | 'sm' | 'md' | 'lg' | 'full';
+  /** Input size variant */
+  size?: 'xs' | 'sm' | 'md' | 'lg';
+  /** Visual variant */
   variant?: 'default' | 'underline' | 'boxed' | 'minimal' | 'handwriting' | 'none' | 'dotted';
+  /** Text alignment */
   align?: 'left' | 'center' | 'right';
-  maxLength?: number;
-  min?: number | string;
-  max?: number | string;
-  step?: number | string;
-  pattern?: string;
-  autoComplete?: string;
-  className?: string;
+  /** Label position relative to input */
   labelPosition?: 'top' | 'left' | 'inline';
+  /** Fixed label width (for alignment) */
   labelWidth?: string;
+  /** Whether to fill available width */
+  fullWidth?: boolean;
+  /** Custom class names for sub-components */
+  classNames?: FormFieldClassNames;
+  /** ARIA label */
   'aria-label'?: string;
+  /** ID of element that describes this input */
   'aria-describedby'?: string;
+  /** ID of element containing error message */
+  'aria-errormessage'?: string;
 }
 
 export const FormField = forwardRef<HTMLInputElement, FormFieldProps>(({
@@ -60,12 +75,18 @@ export const FormField = forwardRef<HTMLInputElement, FormFieldProps>(({
   pattern,
   autoComplete,
   className,
+  classNames,
   labelPosition = 'top',
   labelWidth,
+  fullWidth = false,
+  id: providedId,
   'aria-label': ariaLabel,
   'aria-describedby': ariaDescribedBy,
+  'aria-errormessage': ariaErrorMessage,
+  ...props
 }, ref) => {
-  const id = useId();
+  const generatedId = useId();
+  const id = providedId || generatedId;
   const errorId = useId();
   const helperId = useId();
 
@@ -82,29 +103,35 @@ export const FormField = forwardRef<HTMLInputElement, FormFieldProps>(({
     errorMessage ? errorId : undefined,
   ].filter(Boolean).join(' ') || undefined;
 
+  const rootClasses = cn(
+    'cc-form-field',
+    `cc-form-field--position-${labelPosition}`,
+    `cc-form-field--variant-${variant}`,
+    `cc-form-field--size-${size}`,
+    hasError && 'cc-form-field--has-error',
+    disabled && 'cc-form-field--disabled',
+    fullWidth && 'cc-form-field--full-width',
+    className,
+    classNames?.root
+  );
+
   return (
-    <div
-      className={cn(
-        styles.formField,
-        styles[`position${labelPosition.charAt(0).toUpperCase() + labelPosition.slice(1)}`],
-        styles[variant],
-        styles[size],
-        hasError && styles.hasError,
-        disabled && styles.disabled,
-        className
-      )}
-    >
+    <div className={rootClasses}>
       {label && (
         <label
           htmlFor={id}
-          className={styles.label}
+          className={cn('cc-form-field__label', classNames?.label)}
           style={labelWidth ? { width: labelWidth } : undefined}
         >
           {label}
-          {required && <span className={styles.required} aria-hidden="true">*</span>}
+          {required && (
+            <span className={cn('cc-form-field__required', classNames?.required)} aria-hidden="true">
+              *
+            </span>
+          )}
         </label>
       )}
-      <div className={styles.inputWrapper}>
+      <div className={cn('cc-form-field__input-wrapper', classNames?.inputWrapper)}>
         <input
           ref={ref}
           id={id}
@@ -125,21 +152,30 @@ export const FormField = forwardRef<HTMLInputElement, FormFieldProps>(({
           step={step}
           pattern={pattern}
           autoComplete={autoComplete}
-          className={styles.input}
+          className={cn('cc-form-field__input', classNames?.input)}
           style={{ textAlign: align }}
           aria-label={ariaLabel || label}
           aria-describedby={describedBy}
+          aria-errormessage={errorMessage ? (ariaErrorMessage || errorId) : ariaErrorMessage}
           aria-invalid={hasError}
           aria-required={required}
+          {...props}
         />
       </div>
       {helperText && !hasError && (
-        <span id={helperId} className={styles.helperText}>
+        <span
+          id={helperId}
+          className={cn('cc-form-field__helper-text', classNames?.helperText)}
+        >
           {helperText}
         </span>
       )}
       {errorMessage && (
-        <span id={errorId} className={styles.errorText} role="alert">
+        <span
+          id={errorId}
+          className={cn('cc-form-field__error-text', classNames?.errorText)}
+          role="alert"
+        >
           {errorMessage}
         </span>
       )}

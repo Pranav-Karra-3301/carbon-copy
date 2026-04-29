@@ -1,0 +1,439 @@
+/**
+ * Carbon Copy - Base Styles
+ * This file contains all design tokens and base styles.
+ * Import this file in your app to enable theming.
+ */
+
+/* =============================================================================
+   CSS CUSTOM PROPERTIES (Design Tokens)
+   ============================================================================= */
+
+:root {
+  /* -------------------------------------------------------------------------
+     Background Colors
+     ------------------------------------------------------------------------- */
+  --cc-bg-form: #A8D5D8;
+  --cc-bg-form-alt: #9CCBCE;
+  --cc-bg-paper: #F5F2E8;
+  --cc-bg-muted: #E8E5DC;
+  --cc-bg-white: #FFFFFF;
+  --cc-bg-dark: #1A1A2E;
+  --cc-bg-dark-surface: #16213E;
+
+  /* -------------------------------------------------------------------------
+     Text Colors
+     ------------------------------------------------------------------------- */
+  --cc-text-primary: #324D88;
+  --cc-text-secondary: #4A6BA8;
+  --cc-text-muted: #6B8BC8;
+  --cc-text-dark: #1A1A1A;
+  --cc-text-on-dark: #F5F2E8;
+  --cc-text-typewriter: #324D88;
+  --cc-text-error: #C41E3A;
+  --cc-text-success: #2D5A27;
+
+  /* -------------------------------------------------------------------------
+     Border Colors
+     ------------------------------------------------------------------------- */
+  --cc-border-primary: #324D88;
+  --cc-border-light: #4A6BA8;
+  --cc-border-muted: #6B8BC8;
+  --cc-border-dark: #1A1A1A;
+  --cc-border-focus: #8B1538;
+
+  /* -------------------------------------------------------------------------
+     Header/Accent Colors
+     ------------------------------------------------------------------------- */
+  --cc-header-primary: #8B1538;
+  --cc-header-secondary: #4A0D1F;
+  --cc-header-accent: #C41E3A;
+  --cc-header-navy: #1E3A5F;
+
+  /* -------------------------------------------------------------------------
+     Interactive Colors
+     ------------------------------------------------------------------------- */
+  --cc-interactive-focus: #8B1538;
+  --cc-interactive-hover: #E8E5DC;
+  --cc-interactive-active: #C41E3A;
+  --cc-interactive-highlight: #FFE4B5;
+  --cc-interactive-selection: #B8D4E3;
+
+  /* -------------------------------------------------------------------------
+     Semantic Colors
+     ------------------------------------------------------------------------- */
+  --cc-semantic-error: #C41E3A;
+  --cc-semantic-error-bg: #FFF5F5;
+  --cc-semantic-success: #2D5A27;
+  --cc-semantic-success-bg: #F0FFF4;
+  --cc-semantic-warning: #B8860B;
+  --cc-semantic-warning-bg: #FFFBEB;
+  --cc-semantic-info: #324D88;
+  --cc-semantic-info-bg: #EBF4FF;
+
+  /* -------------------------------------------------------------------------
+     Typography - Fonts
+
+     Note: These font stacks use freely available system fonts as defaults.
+     For the authentic vintage look, consider installing:
+     - Courier Prime (free, open source): https://fonts.google.com/specimen/Courier+Prime
+     - IBM Plex Mono (free, open source): https://fonts.google.com/specimen/IBM+Plex+Mono
+     - Caveat (free, open source): https://fonts.google.com/specimen/Caveat
+
+     Or use your own licensed fonts by overriding these CSS variables.
+     ------------------------------------------------------------------------- */
+  --cc-font-typewriter: "Courier Prime", "American Typewriter", "Courier New", Courier, monospace;
+  --cc-font-mono: "IBM Plex Mono", "Consolas", "Monaco", "Liberation Mono", monospace;
+  --cc-font-handwriting: "Caveat", "Dancing Script", cursive;
+  --cc-font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+  /* -------------------------------------------------------------------------
+     Typography - Sizes
+     ------------------------------------------------------------------------- */
+  --cc-size-2xs: 0.625rem;
+  --cc-size-xs: 0.75rem;
+  --cc-size-sm: 0.8125rem;
+  --cc-size-base: 0.875rem;
+  --cc-size-md: 1rem;
+  --cc-size-lg: 1.125rem;
+  --cc-size-xl: 1.25rem;
+  --cc-size-2xl: 1.5rem;
+  --cc-size-3xl: 1.875rem;
+  --cc-size-4xl: 2.25rem;
+
+  /* -------------------------------------------------------------------------
+     Typography - Weights
+     ------------------------------------------------------------------------- */
+  --cc-weight-normal: 400;
+  --cc-weight-medium: 500;
+  --cc-weight-semibold: 600;
+  --cc-weight-bold: 700;
+
+  /* -------------------------------------------------------------------------
+     Typography - Line Heights
+     ------------------------------------------------------------------------- */
+  --cc-leading-none: 1;
+  --cc-leading-tight: 1.2;
+  --cc-leading-snug: 1.375;
+  --cc-leading-normal: 1.5;
+  --cc-leading-relaxed: 1.625;
+  --cc-leading-loose: 2;
+
+  /* -------------------------------------------------------------------------
+     Typography - Letter Spacing
+     ------------------------------------------------------------------------- */
+  --cc-tracking-tighter: -0.05em;
+  --cc-tracking-tight: -0.025em;
+  --cc-tracking-normal: 0;
+  --cc-tracking-wide: 0.025em;
+  --cc-tracking-wider: 0.05em;
+  --cc-tracking-widest: 0.1em;
+  --cc-tracking-typewriter: 0.08em;
+
+  /* -------------------------------------------------------------------------
+     Spacing
+     ------------------------------------------------------------------------- */
+  --cc-space-0: 0;
+  --cc-space-px: 1px;
+  --cc-space-0-5: 0.125rem;
+  --cc-space-1: 0.25rem;
+  --cc-space-1-5: 0.375rem;
+  --cc-space-2: 0.5rem;
+  --cc-space-2-5: 0.625rem;
+  --cc-space-3: 0.75rem;
+  --cc-space-3-5: 0.875rem;
+  --cc-space-4: 1rem;
+  --cc-space-5: 1.25rem;
+  --cc-space-6: 1.5rem;
+  --cc-space-7: 1.75rem;
+  --cc-space-8: 2rem;
+  --cc-space-9: 2.25rem;
+  --cc-space-10: 2.5rem;
+  --cc-space-11: 2.75rem;
+  --cc-space-12: 3rem;
+  --cc-space-14: 3.5rem;
+  --cc-space-16: 4rem;
+
+  /* -------------------------------------------------------------------------
+     Border Widths
+     ------------------------------------------------------------------------- */
+  --cc-border-width-none: 0;
+  --cc-border-width-thin: 1px;
+  --cc-border-width-medium: 2px;
+  --cc-border-width-thick: 3px;
+
+  /* -------------------------------------------------------------------------
+     Border Radii
+     ------------------------------------------------------------------------- */
+  --cc-radius-none: 0;
+  --cc-radius-sm: 1px;
+  --cc-radius-md: 2px;
+  --cc-radius-lg: 4px;
+  --cc-radius-xl: 8px;
+  --cc-radius-full: 9999px;
+
+  /* -------------------------------------------------------------------------
+     Effects - Shadows
+     ------------------------------------------------------------------------- */
+  --cc-shadow-none: none;
+  --cc-shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --cc-shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  --cc-shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+  --cc-shadow-inner: inset 0 2px 4px 0 rgba(0, 0, 0, 0.05);
+  --cc-shadow-focus: inset 0 0 0 1px var(--cc-border-focus);
+
+  /* -------------------------------------------------------------------------
+     Effects - Transitions
+     ------------------------------------------------------------------------- */
+  --cc-transition-none: none;
+  --cc-transition-fast: 0.1s ease;
+  --cc-transition-normal: 0.15s ease;
+  --cc-transition-slow: 0.3s ease;
+
+  /* -------------------------------------------------------------------------
+     Effects - Opacity
+     ------------------------------------------------------------------------- */
+  --cc-opacity-disabled: 0.5;
+  --cc-opacity-muted: 0.6;
+  --cc-opacity-hover: 0.8;
+  --cc-opacity-full: 1;
+
+  /* -------------------------------------------------------------------------
+     Z-Index
+     ------------------------------------------------------------------------- */
+  --cc-z-hide: -1;
+  --cc-z-base: 0;
+  --cc-z-raised: 1;
+  --cc-z-dropdown: 1000;
+  --cc-z-sticky: 1100;
+  --cc-z-modal: 1200;
+  --cc-z-popover: 1300;
+  --cc-z-tooltip: 1400;
+  --cc-z-toast: 1500;
+  --cc-z-max: 9999;
+
+  /* -------------------------------------------------------------------------
+     Component Tokens - FormField
+     ------------------------------------------------------------------------- */
+  --cc-form-field-label-size: var(--cc-size-xs);
+  --cc-form-field-input-padding-x: var(--cc-space-2);
+  --cc-form-field-input-padding-y: var(--cc-space-1-5);
+  --cc-form-field-border-radius: var(--cc-radius-sm);
+  --cc-form-field-border-color: var(--cc-border-primary);
+  --cc-form-field-focus-color: var(--cc-border-focus);
+
+  /* -------------------------------------------------------------------------
+     Component Tokens - Checkbox
+     ------------------------------------------------------------------------- */
+  --cc-checkbox-size-sm: 14px;
+  --cc-checkbox-size-md: 18px;
+  --cc-checkbox-size-lg: 24px;
+  --cc-checkbox-border-width: var(--cc-border-width-medium);
+  --cc-checkbox-border-color: var(--cc-border-primary);
+  --cc-checkbox-mark-color: var(--cc-text-primary);
+
+  /* -------------------------------------------------------------------------
+     Component Tokens - Table
+     ------------------------------------------------------------------------- */
+  --cc-table-cell-padding-x: var(--cc-space-2);
+  --cc-table-cell-padding-y: var(--cc-space-1-5);
+  --cc-table-header-bg: var(--cc-header-primary);
+  --cc-table-row-alt-bg: var(--cc-bg-form-alt);
+  --cc-table-border-color: var(--cc-border-primary);
+
+  /* -------------------------------------------------------------------------
+     Component Tokens - Section
+     ------------------------------------------------------------------------- */
+  --cc-section-header-height: 2rem;
+  --cc-section-padding: var(--cc-space-4);
+  --cc-section-gap: var(--cc-space-3);
+  --cc-section-header-bg: var(--cc-header-primary);
+  --cc-section-header-color: var(--cc-text-on-dark);
+}
+
+/* =============================================================================
+   DARK THEME
+   ============================================================================= */
+
+[data-cc-theme="dark"],
+.cc-theme-dark {
+  --cc-bg-form: #1A1A2E;
+  --cc-bg-form-alt: #16213E;
+  --cc-bg-paper: #242442;
+  --cc-bg-muted: #2D2D4A;
+  --cc-bg-white: #16213E;
+
+  --cc-text-primary: #E8E8E8;
+  --cc-text-secondary: #A8D5D8;
+  --cc-text-muted: #A0A0A0;
+  --cc-text-typewriter: #E8E8E8;
+
+  --cc-border-primary: #4A5568;
+  --cc-border-light: #5A6578;
+  --cc-border-muted: #3A4558;
+
+  --cc-interactive-hover: #2D2D4A;
+}
+
+/* =============================================================================
+   SEPIA THEME
+   ============================================================================= */
+
+[data-cc-theme="sepia"],
+.cc-theme-sepia {
+  --cc-bg-form: #F4E9D9;
+  --cc-bg-form-alt: #EDE2D0;
+  --cc-bg-paper: #FFF8F0;
+  --cc-bg-muted: #E8DCC8;
+
+  --cc-text-primary: #5C4033;
+  --cc-text-secondary: #8B7355;
+  --cc-text-muted: #A89070;
+  --cc-text-typewriter: #4A3728;
+
+  --cc-border-primary: #8B7355;
+  --cc-border-light: #A89070;
+  --cc-border-muted: #C4B090;
+}
+
+/* =============================================================================
+   MINIMAL THEME
+   ============================================================================= */
+
+[data-cc-theme="minimal"],
+.cc-theme-minimal {
+  --cc-bg-form: #FFFFFF;
+  --cc-bg-form-alt: #F5F5F5;
+  --cc-bg-paper: #FFFFFF;
+  --cc-bg-muted: #E5E5E5;
+
+  --cc-text-primary: #333333;
+  --cc-text-secondary: #666666;
+  --cc-text-muted: #888888;
+  --cc-text-typewriter: #333333;
+
+  --cc-border-primary: #CCCCCC;
+  --cc-border-light: #DDDDDD;
+  --cc-border-muted: #E5E5E5;
+
+  --cc-header-primary: #333333;
+  --cc-header-accent: #000000;
+}
+
+/* =============================================================================
+   BASE RESET
+   ============================================================================= */
+
+.cc-root,
+.cc-container {
+  font-family: var(--cc-font-typewriter);
+  font-size: var(--cc-size-base);
+  color: var(--cc-text-primary);
+  letter-spacing: var(--cc-tracking-typewriter);
+  line-height: var(--cc-leading-normal);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.cc-root *,
+.cc-root *::before,
+.cc-root *::after,
+.cc-container *,
+.cc-container *::before,
+.cc-container *::after {
+  box-sizing: border-box;
+}
+
+/* =============================================================================
+   UTILITY CLASSES
+   ============================================================================= */
+
+/* Text utilities */
+.cc-uppercase { text-transform: uppercase; }
+.cc-lowercase { text-transform: lowercase; }
+.cc-capitalize { text-transform: capitalize; }
+.cc-normal-case { text-transform: none; }
+
+.cc-text-left { text-align: left; }
+.cc-text-center { text-align: center; }
+.cc-text-right { text-align: right; }
+
+.cc-font-normal { font-weight: var(--cc-weight-normal); }
+.cc-font-medium { font-weight: var(--cc-weight-medium); }
+.cc-font-semibold { font-weight: var(--cc-weight-semibold); }
+.cc-font-bold { font-weight: var(--cc-weight-bold); }
+
+.cc-italic { font-style: italic; }
+.cc-not-italic { font-style: normal; }
+
+/* Visibility */
+.cc-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.cc-not-sr-only {
+  position: static;
+  width: auto;
+  height: auto;
+  padding: 0;
+  margin: 0;
+  overflow: visible;
+  clip: auto;
+  white-space: normal;
+}
+
+/* =============================================================================
+   ACCESSIBILITY
+   ============================================================================= */
+
+/* Focus visible styles */
+.cc-focus-visible:focus-visible,
+*:focus-visible {
+  outline: 2px solid var(--cc-border-focus);
+  outline-offset: 2px;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .cc-root *,
+  .cc-container * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* High contrast mode */
+@media (prefers-contrast: high) {
+  :root {
+    --cc-border-primary: #000000;
+    --cc-text-primary: #000000;
+    --cc-border-focus: #0000FF;
+  }
+}
+
+/* =============================================================================
+   PRINT STYLES
+   ============================================================================= */
+
+@media print {
+  .cc-root,
+  .cc-container {
+    background-color: white !important;
+    color: black !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .cc-no-print {
+    display: none !important;
+  }
+}

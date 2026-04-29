@@ -1,10 +1,20 @@
 'use client';
 
-import React from 'react';
+import React, { forwardRef, ComponentPropsWithoutRef } from 'react';
 import { cn } from '../../utils';
-import styles from './OptionRow.module.css';
 
-export interface OptionRowProps {
+export interface OptionRowClassNames {
+  row?: string;
+  prefix?: string;
+  labelArea?: string;
+  label?: string;
+  subLabel?: string;
+  code?: string;
+  checkbox?: string;
+  checkMark?: string;
+}
+
+export interface OptionRowProps extends Omit<ComponentPropsWithoutRef<'div'>, 'prefix'> {
   /** Main label/description */
   label: React.ReactNode;
   /** Option code (e.g., V31, M35) */
@@ -27,10 +37,10 @@ export interface OptionRowProps {
   size?: 'xs' | 'sm' | 'md';
   /** onClick handler for checkbox */
   onCheck?: (checked: boolean) => void;
-  className?: string;
+  classNames?: OptionRowClassNames;
 }
 
-export const OptionRow: React.FC<OptionRowProps> = ({
+export const OptionRow = forwardRef<HTMLDivElement, OptionRowProps>(({
   label,
   code,
   subLabel,
@@ -43,24 +53,30 @@ export const OptionRow: React.FC<OptionRowProps> = ({
   size = 'sm',
   onCheck,
   className,
-}) => {
+  classNames,
+  ...props
+}, ref) => {
   return (
     <div
+      ref={ref}
       className={cn(
-        styles.optionRow,
-        styles[`border${border.charAt(0).toUpperCase() + border.slice(1)}`],
-        styles[`size${size.charAt(0).toUpperCase() + size.slice(1)}`],
-        className
+        'cc-option-row',
+        `cc-option-row--border-${border}`,
+        `cc-option-row--size-${size}`,
+        className,
+        classNames?.row
       )}
+      {...props}
     >
-      {prefix && <span className={styles.prefix}>{prefix}</span>}
-      <div className={styles.labelArea}>
-        <span className={styles.label}>{label}</span>
+      {prefix && <span className={cn('cc-option-row__prefix', classNames?.prefix)}>{prefix}</span>}
+      <div className={cn('cc-option-row__label-area', classNames?.labelArea)}>
+        <span className={cn('cc-option-row__label', classNames?.label)}>{label}</span>
         {subLabel && (
           <span
             className={cn(
-              styles.subLabel,
-              styles[`subLabel${subLabelColor.charAt(0).toUpperCase() + subLabelColor.slice(1)}`]
+              'cc-option-row__sub-label',
+              `cc-option-row__sub-label--${subLabelColor}`,
+              classNames?.subLabel
             )}
           >
             {subLabel}
@@ -70,8 +86,9 @@ export const OptionRow: React.FC<OptionRowProps> = ({
       {code && (
         <span
           className={cn(
-            styles.code,
-            styles[`codeWidth${codeWidth.charAt(0).toUpperCase() + codeWidth.slice(1)}`]
+            'cc-option-row__code',
+            `cc-option-row__code--width-${codeWidth}`,
+            classNames?.code
           )}
         >
           {code}
@@ -80,17 +97,20 @@ export const OptionRow: React.FC<OptionRowProps> = ({
       {hasCheckbox && (
         <button
           type="button"
-          className={cn(styles.checkbox, checked && styles.checked)}
+          className={cn(
+            'cc-option-row__checkbox',
+            checked && 'cc-option-row__checkbox--checked',
+            classNames?.checkbox
+          )}
           onClick={() => onCheck?.(!checked)}
           aria-checked={checked}
           role="checkbox"
         >
-          {checked && <span className={styles.checkMark}>×</span>}
+          {checked && <span className={cn('cc-option-row__check-mark', classNames?.checkMark)}>×</span>}
         </button>
       )}
     </div>
   );
-};
+});
 
 OptionRow.displayName = 'OptionRow';
-

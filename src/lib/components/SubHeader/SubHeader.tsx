@@ -1,10 +1,16 @@
 'use client';
 
-import React from 'react';
+import React, { forwardRef, ComponentPropsWithoutRef } from 'react';
 import { cn } from '../../utils';
-import styles from './SubHeader.module.css';
 
-export interface SubHeaderProps {
+export interface SubHeaderClassNames {
+  header?: string;
+  text?: string;
+  alsoSee?: string;
+  includes?: string;
+}
+
+export interface SubHeaderProps extends Omit<ComponentPropsWithoutRef<'div'>, 'children'> {
   children: React.ReactNode;
   /** Include "Includes:" text after the header */
   hasIncludes?: boolean;
@@ -16,10 +22,10 @@ export interface SubHeaderProps {
   size?: 'xs' | 'sm' | 'md';
   /** Border style */
   border?: 'none' | 'top' | 'bottom' | 'both';
-  className?: string;
+  classNames?: SubHeaderClassNames;
 }
 
-export const SubHeader: React.FC<SubHeaderProps> = ({
+export const SubHeader = forwardRef<HTMLDivElement, SubHeaderProps>(({
   children,
   hasIncludes = false,
   alsoSee,
@@ -27,27 +33,31 @@ export const SubHeader: React.FC<SubHeaderProps> = ({
   size = 'sm',
   border = 'top',
   className,
-}) => {
+  classNames,
+  ...props
+}, ref) => {
   return (
     <div
+      ref={ref}
       className={cn(
-        styles.subHeader,
-        styles[`color${color.charAt(0).toUpperCase() + color.slice(1)}`],
-        styles[`size${size.charAt(0).toUpperCase() + size.slice(1)}`],
-        styles[`border${border.charAt(0).toUpperCase() + border.slice(1)}`],
-        className
+        'cc-sub-header',
+        `cc-sub-header--color-${color}`,
+        `cc-sub-header--size-${size}`,
+        `cc-sub-header--border-${border}`,
+        className,
+        classNames?.header
       )}
+      {...props}
     >
-      <span className={styles.text}>{children}</span>
+      <span className={cn('cc-sub-header__text', classNames?.text)}>{children}</span>
       {alsoSee && (
-        <span className={styles.alsoSee}>
+        <span className={cn('cc-sub-header__also-see', classNames?.alsoSee)}>
           Also see {alsoSee}
         </span>
       )}
-      {hasIncludes && <span className={styles.includes}>Includes:</span>}
+      {hasIncludes && <span className={cn('cc-sub-header__includes', classNames?.includes)}>Includes:</span>}
     </div>
   );
-};
+});
 
 SubHeader.displayName = 'SubHeader';
-

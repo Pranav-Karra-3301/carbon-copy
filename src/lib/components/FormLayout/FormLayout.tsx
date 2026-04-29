@@ -1,10 +1,13 @@
 'use client';
 
-import React from 'react';
+import React, { forwardRef, ComponentPropsWithoutRef } from 'react';
 import { cn } from '../../utils';
-import styles from './FormLayout.module.css';
 
-export interface FormLayoutProps {
+export interface FormLayoutClassNames {
+  layout?: string;
+}
+
+export interface FormLayoutProps extends Omit<ComponentPropsWithoutRef<'div'>, 'children'> {
   children: React.ReactNode;
   /** Preset layout template */
   template?: 'header-2col' | 'body-4col' | 'body-3col' | 'footer';
@@ -16,10 +19,10 @@ export interface FormLayoutProps {
   bordered?: boolean;
   /** Border weight */
   borderWeight?: 'thin' | 'medium';
-  className?: string;
+  classNames?: FormLayoutClassNames;
 }
 
-export const FormLayout: React.FC<FormLayoutProps> = ({
+export const FormLayout = forwardRef<HTMLDivElement, FormLayoutProps>(({
   children,
   template,
   gridTemplate,
@@ -27,10 +30,12 @@ export const FormLayout: React.FC<FormLayoutProps> = ({
   bordered = false,
   borderWeight = 'thin',
   className,
-}) => {
+  classNames,
+  ...props
+}, ref) => {
   const getTemplateStyle = () => {
     if (gridTemplate) return { gridTemplateColumns: gridTemplate };
-    
+
     switch (template) {
       case 'header-2col':
         return { gridTemplateColumns: '1fr 1fr' };
@@ -47,24 +52,31 @@ export const FormLayout: React.FC<FormLayoutProps> = ({
 
   return (
     <div
+      ref={ref}
       className={cn(
-        styles.formLayout,
-        template && styles[template],
-        styles[`gap${gap.charAt(0).toUpperCase() + gap.slice(1)}`],
-        bordered && styles.bordered,
-        styles[`borderWeight${borderWeight.charAt(0).toUpperCase() + borderWeight.slice(1)}`],
-        className
+        'cc-form-layout',
+        template && `cc-form-layout--${template}`,
+        `cc-form-layout--gap-${gap}`,
+        bordered && 'cc-form-layout--bordered',
+        `cc-form-layout--border-weight-${borderWeight}`,
+        className,
+        classNames?.layout
       )}
       style={getTemplateStyle()}
+      {...props}
     >
       {children}
     </div>
   );
-};
+});
 
 FormLayout.displayName = 'FormLayout';
 
-export interface FormLayoutAreaProps {
+export interface FormLayoutAreaClassNames {
+  area?: string;
+}
+
+export interface FormLayoutAreaProps extends ComponentPropsWithoutRef<'div'> {
   children: React.ReactNode;
   /** Grid area name or span */
   area?: string;
@@ -76,10 +88,10 @@ export interface FormLayoutAreaProps {
   border?: 'none' | 'all' | 'left' | 'right' | 'top' | 'bottom';
   /** Content alignment */
   align?: 'start' | 'center' | 'end' | 'stretch';
-  className?: string;
+  classNames?: FormLayoutAreaClassNames;
 }
 
-export const FormLayoutArea: React.FC<FormLayoutAreaProps> = ({
+export const FormLayoutArea = forwardRef<HTMLDivElement, FormLayoutAreaProps>(({
   children,
   area,
   colSpan,
@@ -87,25 +99,29 @@ export const FormLayoutArea: React.FC<FormLayoutAreaProps> = ({
   border = 'none',
   align = 'stretch',
   className,
-}) => {
+  classNames,
+  ...props
+}, ref) => {
   return (
     <div
+      ref={ref}
       className={cn(
-        styles.formLayoutArea,
-        styles[`border${border.charAt(0).toUpperCase() + border.slice(1)}`],
-        styles[`align${align.charAt(0).toUpperCase() + align.slice(1)}`],
-        className
+        'cc-form-layout__area',
+        `cc-form-layout__area--border-${border}`,
+        `cc-form-layout__area--align-${align}`,
+        className,
+        classNames?.area
       )}
       style={{
         ...(area && { gridArea: area }),
         ...(colSpan && { gridColumn: `span ${colSpan}` }),
         ...(rowSpan && { gridRow: `span ${rowSpan}` }),
       }}
+      {...props}
     >
       {children}
     </div>
   );
-};
+});
 
 FormLayoutArea.displayName = 'FormLayoutArea';
-

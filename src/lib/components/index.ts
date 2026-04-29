@@ -18,11 +18,11 @@ export type { StrikethroughCellProps } from './StrikethroughCell';
 
 // Checkbox
 export { Checkbox } from './Checkbox';
-export type { CheckboxProps } from './Checkbox';
+export type { CheckboxProps, CheckboxClassNames } from './Checkbox';
 
 // FormField
 export { FormField } from './FormField';
-export type { FormFieldProps } from './FormField';
+export type { FormFieldProps, FormFieldClassNames } from './FormField';
 
 // SectionHeader
 export { SectionHeader } from './SectionHeader';
@@ -79,3 +79,28 @@ export type { SectionTitleProps } from './SectionTitle';
 // CodeTable
 export { CodeTable, CodeTableRow } from './CodeTable';
 export type { CodeTableProps, CodeTableRowProps } from './CodeTable';
+
+// New Form Primitives
+// Button
+export { Button } from './Button';
+export type { ButtonProps, ButtonClassNames } from './Button';
+
+// Input
+export { Input } from './Input';
+export type { InputProps, InputClassNames } from './Input';
+
+// Textarea
+export { Textarea } from './Textarea';
+export type { TextareaProps, TextareaClassNames } from './Textarea';
+
+// Select
+export { Select } from './Select';
+export type { SelectProps, SelectOption, SelectClassNames } from './Select';
+
+// RadioGroup
+export { RadioGroup, Radio } from './RadioGroup';
+export type { RadioGroupProps, RadioGroupClassNames, RadioProps, RadioClassNames } from './RadioGroup';
+
+// Switch
+export { Switch } from './Switch';
+export type { SwitchProps, SwitchClassNames } from './Switch';

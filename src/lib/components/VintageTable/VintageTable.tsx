@@ -1,26 +1,37 @@
-import React, { ReactNode } from 'react';
+import React, { forwardRef, ComponentPropsWithoutRef, ReactNode } from 'react';
 import { cn } from '../../utils';
-import styles from './VintageTable.module.css';
 
 // ============ TYPE DEFINITIONS ============
 
-export interface VintageTableProps {
+export interface VintageTableClassNames {
+  table?: string;
+  caption?: string;
+}
+
+export interface VintageTableProps extends Omit<ComponentPropsWithoutRef<'table'>, 'children'> {
   children: ReactNode;
   caption?: string;
   variant?: 'default' | 'dense' | 'ledger' | 'dotted';
   borderStyle?: 'thin' | 'medium' | 'thick';
   background?: 'teal' | 'paper' | 'none';
-  className?: string;
-  'aria-label'?: string;
+  classNames?: VintageTableClassNames;
 }
 
-export interface VintageTableRowProps {
+export interface VintageTableRowClassNames {
+  row?: string;
+}
+
+export interface VintageTableRowProps extends Omit<ComponentPropsWithoutRef<'tr'>, 'children'> {
   children: ReactNode;
   variant?: 'default' | 'header' | 'subheader' | 'total' | 'highlighted';
-  className?: string;
+  classNames?: VintageTableRowClassNames;
 }
 
-export interface VintageTableCellProps {
+export interface VintageTableCellClassNames {
+  cell?: string;
+}
+
+export interface VintageTableCellProps extends Omit<ComponentPropsWithoutRef<'td'>, 'onClick'> {
   children?: ReactNode;
   colSpan?: number;
   rowSpan?: number;
@@ -35,61 +46,78 @@ export interface VintageTableCellProps {
   borderLeft?: boolean;
   borderTop?: boolean;
   noBorder?: boolean;
-  className?: string;
   onClick?: () => void;
-  'aria-label'?: string;
   scope?: 'row' | 'col' | 'rowgroup' | 'colgroup';
+  classNames?: VintageTableCellClassNames;
 }
 
-export interface VintageTableHeaderProps {
+export interface VintageTableHeaderClassNames {
+  header?: string;
+}
+
+export interface VintageTableHeaderProps extends Omit<ComponentPropsWithoutRef<'th'>, 'align'> {
   children: ReactNode;
   variant?: 'primary' | 'secondary' | 'section';
   colSpan?: number;
   align?: 'left' | 'center' | 'right';
-  className?: string;
+  classNames?: VintageTableHeaderClassNames;
 }
 
 // ============ COMPONENTS ============
 
-export const VintageTable: React.FC<VintageTableProps> = ({
+export const VintageTable = forwardRef<HTMLTableElement, VintageTableProps>(({
   children,
   caption,
   variant = 'default',
   borderStyle = 'thin',
   background = 'teal',
   className,
-  'aria-label': ariaLabel,
-}) => {
+  classNames,
+  ...props
+}, ref) => {
   return (
     <table
+      ref={ref}
       className={cn(
-        styles.vintageTable,
-        styles[variant],
-        styles[`border${borderStyle.charAt(0).toUpperCase() + borderStyle.slice(1)}`],
-        styles[`bg${background.charAt(0).toUpperCase() + background.slice(1)}`],
-        className
+        'cc-vintage-table',
+        `cc-vintage-table--${variant}`,
+        `cc-vintage-table--border-${borderStyle}`,
+        `cc-vintage-table--bg-${background}`,
+        className,
+        classNames?.table
       )}
-      aria-label={ariaLabel}
+      {...props}
     >
-      {caption && <caption className={styles.vintageCaption}>{caption}</caption>}
+      {caption && <caption className={cn('cc-vintage-table__caption', classNames?.caption)}>{caption}</caption>}
       {children}
     </table>
   );
-};
+});
 
-export const VintageTableRow: React.FC<VintageTableRowProps> = ({
+export const VintageTableRow = forwardRef<HTMLTableRowElement, VintageTableRowProps>(({
   children,
   variant = 'default',
   className,
-}) => {
+  classNames,
+  ...props
+}, ref) => {
   return (
-    <tr className={cn(styles.vintageRow, styles[`row${variant.charAt(0).toUpperCase() + variant.slice(1)}`], className)}>
+    <tr
+      ref={ref}
+      className={cn(
+        'cc-vintage-table__row',
+        `cc-vintage-table__row--${variant}`,
+        className,
+        classNames?.row
+      )}
+      {...props}
+    >
       {children}
     </tr>
   );
-};
+});
 
-export const VintageTableCell: React.FC<VintageTableCellProps> = ({
+export const VintageTableCell = forwardRef<HTMLTableCellElement, VintageTableCellProps>(({
   children,
   colSpan,
   rowSpan,
@@ -105,10 +133,11 @@ export const VintageTableCell: React.FC<VintageTableCellProps> = ({
   borderTop,
   noBorder,
   className,
+  classNames,
   onClick,
-  'aria-label': ariaLabel,
   scope,
-}) => {
+  ...props
+}, ref) => {
   const style: React.CSSProperties = {
     textAlign: align,
     verticalAlign: valign,
@@ -118,22 +147,23 @@ export const VintageTableCell: React.FC<VintageTableCellProps> = ({
 
   return (
     <Component
+      ref={ref as React.Ref<HTMLTableCellElement>}
       colSpan={colSpan}
       rowSpan={rowSpan}
       className={cn(
-        styles.vintageCell,
-        styles[`cell${variant.charAt(0).toUpperCase() + variant.slice(1)}`],
-        borderRight && styles.borderRight,
-        borderBottom && styles.borderBottom,
-        borderLeft && styles.borderLeft,
-        borderTop && styles.borderTop,
-        noBorder && styles.noBorder,
-        onClick && styles.clickable,
-        className
+        'cc-vintage-table__cell',
+        `cc-vintage-table__cell--${variant}`,
+        borderRight && 'cc-vintage-table__cell--border-right',
+        borderBottom && 'cc-vintage-table__cell--border-bottom',
+        borderLeft && 'cc-vintage-table__cell--border-left',
+        borderTop && 'cc-vintage-table__cell--border-top',
+        noBorder && 'cc-vintage-table__cell--no-border',
+        onClick && 'cc-vintage-table__cell--clickable',
+        className,
+        classNames?.cell
       )}
       style={style}
       onClick={onClick}
-      aria-label={ariaLabel}
       scope={scope}
       tabIndex={onClick ? 0 : undefined}
       role={onClick ? 'button' : undefined}
@@ -143,34 +173,40 @@ export const VintageTableCell: React.FC<VintageTableCellProps> = ({
           onClick();
         }
       } : undefined}
+      {...props}
     >
       {children}
     </Component>
   );
-};
+});
 
-export const VintageTableHeader: React.FC<VintageTableHeaderProps> = ({
+export const VintageTableHeader = forwardRef<HTMLTableCellElement, VintageTableHeaderProps>(({
   children,
   variant = 'primary',
   colSpan,
   align = 'left',
   className,
-}) => {
+  classNames,
+  ...props
+}, ref) => {
   return (
     <th
+      ref={ref}
       colSpan={colSpan}
       className={cn(
-        styles.vintageHeader,
-        styles[`header${variant.charAt(0).toUpperCase() + variant.slice(1)}`],
-        className
+        'cc-vintage-table__header',
+        `cc-vintage-table__header--${variant}`,
+        className,
+        classNames?.header
       )}
       style={{ textAlign: align }}
       scope="col"
+      {...props}
     >
       {children}
     </th>
   );
-};
+});
 
 VintageTable.displayName = 'VintageTable';
 VintageTableRow.displayName = 'VintageTableRow';

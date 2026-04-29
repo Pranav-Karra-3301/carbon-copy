@@ -18,25 +18,51 @@ var __spreadValues = (a, b) => {
 };
 var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
 
-// src/lib/theme/index.ts
+// src/lib/theme/index.tsx
+import { createContext, useContext, useMemo } from "react";
+import { jsx } from "react/jsx-runtime";
 var defaultTheme = {
   colors: {
-    primary: "#324D88",
-    secondary: "#1E3A5F",
-    accent: "#8B1538",
-    background: "#A8D5D8",
-    surface: "#F5F2E8",
-    text: "#324D88",
+    // Background colors
+    bgForm: "#A8D5D8",
+    bgFormAlt: "#9CCBCE",
+    bgPaper: "#F5F2E8",
+    bgMuted: "#E8E5DC",
+    bgWhite: "#FFFFFF",
+    // Text colors
+    textPrimary: "#324D88",
+    textSecondary: "#4A6BA8",
     textMuted: "#6B8BC8",
-    border: "#324D88",
-    error: "#8B1538",
-    success: "#2D5A27"
+    textOnDark: "#F5F2E8",
+    textError: "#C41E3A",
+    textSuccess: "#2D5A27",
+    // Border colors
+    borderPrimary: "#324D88",
+    borderLight: "#4A6BA8",
+    borderMuted: "#6B8BC8",
+    borderFocus: "#8B1538",
+    // Header colors
+    headerPrimary: "#8B1538",
+    headerSecondary: "#4A0D1F",
+    headerAccent: "#C41E3A",
+    // Semantic colors
+    error: "#C41E3A",
+    errorBg: "#FFF5F5",
+    success: "#2D5A27",
+    successBg: "#F0FFF4",
+    warning: "#B8860B",
+    warningBg: "#FFFBEB",
+    // Interactive colors
+    interactiveFocus: "#8B1538",
+    interactiveHover: "#E8E5DC",
+    interactiveActive: "#C41E3A",
+    interactiveHighlight: "#FFE4B5"
   },
   fonts: {
-    typewriter: '"Berkeley Mono", "American Typewriter", "Courier Prime", monospace',
-    mono: '"Berkeley Mono", "IBM Plex Mono", "Consolas", monospace',
+    typewriter: '"Courier Prime", "American Typewriter", "Courier New", Courier, monospace',
+    mono: '"IBM Plex Mono", "Consolas", "Monaco", "Liberation Mono", monospace',
     handwriting: '"Caveat", "Dancing Script", cursive',
-    system: '-apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif'
+    sans: '"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif'
   },
   spacing: {
     xs: "0.25rem",
@@ -52,77 +78,186 @@ var defaultTheme = {
   },
   radii: {
     none: "0",
-    sm: "0.125rem",
-    md: "0.25rem",
-    lg: "0.5rem",
+    sm: "1px",
+    md: "2px",
+    lg: "4px",
     full: "9999px"
-  }
+  },
+  density: "default",
+  scale: "md"
 };
 var themes = {
   default: defaultTheme,
   // Warmer, sepia-toned variant
   sepia: __spreadProps(__spreadValues({}, defaultTheme), {
     colors: __spreadProps(__spreadValues({}, defaultTheme.colors), {
-      primary: "#5C4033",
-      secondary: "#8B7355",
-      background: "#F4E9D9",
-      surface: "#FFF8F0",
-      text: "#4A3728",
-      border: "#8B7355"
+      bgForm: "#F4E9D9",
+      bgFormAlt: "#EDE2D0",
+      bgPaper: "#FFF8F0",
+      bgMuted: "#E8DCC8",
+      textPrimary: "#5C4033",
+      textSecondary: "#8B7355",
+      textMuted: "#A89070",
+      borderPrimary: "#8B7355",
+      borderLight: "#A89070",
+      borderMuted: "#C4B090"
     })
   }),
   // High contrast dark mode
   dark: __spreadProps(__spreadValues({}, defaultTheme), {
     colors: __spreadProps(__spreadValues({}, defaultTheme.colors), {
-      primary: "#7EB8DA",
-      secondary: "#A8D5D8",
-      background: "#1A1A2E",
-      surface: "#16213E",
-      text: "#E8E8E8",
+      bgForm: "#1A1A2E",
+      bgFormAlt: "#16213E",
+      bgPaper: "#242442",
+      bgMuted: "#2D2D4A",
+      bgWhite: "#16213E",
+      textPrimary: "#E8E8E8",
+      textSecondary: "#A8D5D8",
       textMuted: "#A0A0A0",
-      border: "#4A5568"
+      textOnDark: "#E8E8E8",
+      borderPrimary: "#4A5568",
+      borderLight: "#5A6578",
+      borderMuted: "#3A4558",
+      interactiveHover: "#2D2D4A"
     })
   }),
   // Minimal grayscale
   minimal: __spreadProps(__spreadValues({}, defaultTheme), {
     colors: __spreadProps(__spreadValues({}, defaultTheme.colors), {
-      primary: "#333333",
-      secondary: "#666666",
-      accent: "#000000",
-      background: "#FFFFFF",
-      surface: "#F5F5F5",
-      text: "#333333",
+      bgForm: "#FFFFFF",
+      bgFormAlt: "#F5F5F5",
+      bgPaper: "#FFFFFF",
+      bgMuted: "#E5E5E5",
+      textPrimary: "#333333",
+      textSecondary: "#666666",
       textMuted: "#888888",
-      border: "#CCCCCC"
+      borderPrimary: "#CCCCCC",
+      borderLight: "#DDDDDD",
+      borderMuted: "#E5E5E5",
+      headerPrimary: "#333333",
+      headerAccent: "#000000"
     })
   })
 };
 function generateCSSVariables(theme) {
   return `
-    --cc-color-primary: ${theme.colors.primary};
-    --cc-color-secondary: ${theme.colors.secondary};
-    --cc-color-accent: ${theme.colors.accent};
-    --cc-color-background: ${theme.colors.background};
-    --cc-color-surface: ${theme.colors.surface};
-    --cc-color-text: ${theme.colors.text};
-    --cc-color-text-muted: ${theme.colors.textMuted};
-    --cc-color-border: ${theme.colors.border};
-    --cc-color-error: ${theme.colors.error};
-    --cc-color-success: ${theme.colors.success};
+    --cc-bg-form: ${theme.colors.bgForm};
+    --cc-bg-form-alt: ${theme.colors.bgFormAlt};
+    --cc-bg-paper: ${theme.colors.bgPaper};
+    --cc-bg-muted: ${theme.colors.bgMuted};
+    --cc-bg-white: ${theme.colors.bgWhite};
+
+    --cc-text-primary: ${theme.colors.textPrimary};
+    --cc-text-secondary: ${theme.colors.textSecondary};
+    --cc-text-muted: ${theme.colors.textMuted};
+    --cc-text-on-dark: ${theme.colors.textOnDark};
+    --cc-text-error: ${theme.colors.textError};
+    --cc-text-success: ${theme.colors.textSuccess};
+
+    --cc-border-primary: ${theme.colors.borderPrimary};
+    --cc-border-light: ${theme.colors.borderLight};
+    --cc-border-muted: ${theme.colors.borderMuted};
+    --cc-border-focus: ${theme.colors.borderFocus};
+
+    --cc-header-primary: ${theme.colors.headerPrimary};
+    --cc-header-secondary: ${theme.colors.headerSecondary};
+    --cc-header-accent: ${theme.colors.headerAccent};
+
+    --cc-semantic-error: ${theme.colors.error};
+    --cc-semantic-error-bg: ${theme.colors.errorBg};
+    --cc-semantic-success: ${theme.colors.success};
+    --cc-semantic-success-bg: ${theme.colors.successBg};
+    --cc-semantic-warning: ${theme.colors.warning};
+    --cc-semantic-warning-bg: ${theme.colors.warningBg};
+
+    --cc-interactive-focus: ${theme.colors.interactiveFocus};
+    --cc-interactive-hover: ${theme.colors.interactiveHover};
+    --cc-interactive-active: ${theme.colors.interactiveActive};
+    --cc-interactive-highlight: ${theme.colors.interactiveHighlight};
+
     --cc-font-typewriter: ${theme.fonts.typewriter};
     --cc-font-mono: ${theme.fonts.mono};
     --cc-font-handwriting: ${theme.fonts.handwriting};
-    --cc-font-system: ${theme.fonts.system};
-    --cc-spacing-xs: ${theme.spacing.xs};
-    --cc-spacing-sm: ${theme.spacing.sm};
-    --cc-spacing-md: ${theme.spacing.md};
-    --cc-spacing-lg: ${theme.spacing.lg};
-    --cc-spacing-xl: ${theme.spacing.xl};
+    --cc-font-sans: ${theme.fonts.sans};
+
+    --cc-space-xs: ${theme.spacing.xs};
+    --cc-space-sm: ${theme.spacing.sm};
+    --cc-space-md: ${theme.spacing.md};
+    --cc-space-lg: ${theme.spacing.lg};
+    --cc-space-xl: ${theme.spacing.xl};
   `.trim();
 }
+function getThemeStyles(theme) {
+  return {
+    "--cc-bg-form": theme.colors.bgForm,
+    "--cc-bg-form-alt": theme.colors.bgFormAlt,
+    "--cc-bg-paper": theme.colors.bgPaper,
+    "--cc-bg-muted": theme.colors.bgMuted,
+    "--cc-bg-white": theme.colors.bgWhite,
+    "--cc-text-primary": theme.colors.textPrimary,
+    "--cc-text-secondary": theme.colors.textSecondary,
+    "--cc-text-muted": theme.colors.textMuted,
+    "--cc-text-on-dark": theme.colors.textOnDark,
+    "--cc-text-error": theme.colors.textError,
+    "--cc-text-success": theme.colors.textSuccess,
+    "--cc-border-primary": theme.colors.borderPrimary,
+    "--cc-border-light": theme.colors.borderLight,
+    "--cc-border-muted": theme.colors.borderMuted,
+    "--cc-border-focus": theme.colors.borderFocus,
+    "--cc-header-primary": theme.colors.headerPrimary,
+    "--cc-header-secondary": theme.colors.headerSecondary,
+    "--cc-header-accent": theme.colors.headerAccent,
+    "--cc-semantic-error": theme.colors.error,
+    "--cc-semantic-error-bg": theme.colors.errorBg,
+    "--cc-semantic-success": theme.colors.success,
+    "--cc-semantic-success-bg": theme.colors.successBg,
+    "--cc-interactive-focus": theme.colors.interactiveFocus,
+    "--cc-interactive-hover": theme.colors.interactiveHover,
+    "--cc-font-typewriter": theme.fonts.typewriter,
+    "--cc-font-mono": theme.fonts.mono,
+    "--cc-font-handwriting": theme.fonts.handwriting,
+    "--cc-font-sans": theme.fonts.sans
+  };
+}
+var ThemeContext = createContext({
+  theme: defaultTheme,
+  themeName: "default"
+});
+function ThemeProvider({ theme = "default", children }) {
+  const value = useMemo(() => {
+    if (typeof theme === "string") {
+      return {
+        theme: themes[theme],
+        themeName: theme
+      };
+    }
+    return {
+      theme,
+      themeName: "default"
+    };
+  }, [theme]);
+  const style = useMemo(() => getThemeStyles(value.theme), [value.theme]);
+  return /* @__PURE__ */ jsx(ThemeContext.Provider, { value, children: /* @__PURE__ */ jsx("div", { className: "cc-root", style, children }) });
+}
+function useTheme() {
+  return useContext(ThemeContext);
+}
+function applyTheme(themeName) {
+  return {
+    "data-cc-theme": themeName
+  };
+}
+function getThemeClass(themeName) {
+  return `cc-theme-${themeName}`;
+}
 export {
+  ThemeProvider,
+  applyTheme,
   defaultTheme,
   generateCSSVariables,
-  themes
+  getThemeClass,
+  getThemeStyles,
+  themes,
+  useTheme
 };
 //# sourceMappingURL=index.mjs.map

@@ -1,10 +1,17 @@
 'use client';
 
-import React from 'react';
+import React, { forwardRef, ComponentPropsWithoutRef } from 'react';
 import { cn } from '../../utils';
-import styles from './CompactSection.module.css';
 
-export interface CompactSectionProps {
+export interface CompactSectionClassNames {
+  section?: string;
+  header?: string;
+  titleText?: string;
+  asterisk?: string;
+  content?: string;
+}
+
+export interface CompactSectionProps extends Omit<ComponentPropsWithoutRef<'section'>, 'title' | 'children'> {
   children: React.ReactNode;
   /** Section title */
   title?: React.ReactNode;
@@ -22,10 +29,10 @@ export interface CompactSectionProps {
   columns?: 1 | 2 | 3 | 4;
   /** Column gap */
   columnGap?: 'none' | 'xs' | 'sm';
-  className?: string;
+  classNames?: CompactSectionClassNames;
 }
 
-export const CompactSection: React.FC<CompactSectionProps> = ({
+export const CompactSection = forwardRef<HTMLElement, CompactSectionProps>(({
   children,
   title,
   titleColor = 'navy',
@@ -36,40 +43,46 @@ export const CompactSection: React.FC<CompactSectionProps> = ({
   columns = 1,
   columnGap = 'none',
   className,
-}) => {
+  classNames,
+  ...props
+}, ref) => {
   return (
     <section
+      ref={ref}
       className={cn(
-        styles.compactSection,
-        styles[`border${border.charAt(0).toUpperCase() + border.slice(1)}`],
-        styles[`borderWeight${borderWeight.charAt(0).toUpperCase() + borderWeight.slice(1)}`],
-        styles[`padding${padding.charAt(0).toUpperCase() + padding.slice(1)}`],
-        className
+        'cc-compact-section',
+        `cc-compact-section--border-${border}`,
+        `cc-compact-section--border-weight-${borderWeight}`,
+        `cc-compact-section--padding-${padding}`,
+        className,
+        classNames?.section
       )}
+      {...props}
     >
       {title && (
         <header
           className={cn(
-            styles.header,
-            styles[`title${titleColor.charAt(0).toUpperCase() + titleColor.slice(1)}`]
+            'cc-compact-section__header',
+            `cc-compact-section__header--title-${titleColor}`,
+            classNames?.header
           )}
         >
-          <span className={styles.titleText}>{title}</span>
-          {hasAsterisk && <span className={styles.asterisk}>*</span>}
+          <span className={cn('cc-compact-section__title-text', classNames?.titleText)}>{title}</span>
+          {hasAsterisk && <span className={cn('cc-compact-section__asterisk', classNames?.asterisk)}>*</span>}
         </header>
       )}
       <div
         className={cn(
-          styles.content,
-          styles[`columns${columns}`],
-          styles[`columnGap${columnGap.charAt(0).toUpperCase() + columnGap.slice(1)}`]
+          'cc-compact-section__content',
+          `cc-compact-section__content--columns-${columns}`,
+          `cc-compact-section__content--column-gap-${columnGap}`,
+          classNames?.content
         )}
       >
         {children}
       </div>
     </section>
   );
-};
+});
 
 CompactSection.displayName = 'CompactSection';
-

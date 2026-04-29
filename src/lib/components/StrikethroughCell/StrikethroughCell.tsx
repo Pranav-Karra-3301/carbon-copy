@@ -1,19 +1,23 @@
-import React from 'react';
+import React, { forwardRef, ComponentPropsWithoutRef } from 'react';
 import { cn } from '../../utils';
-import styles from './StrikethroughCell.module.css';
 
-export interface StrikethroughCellProps {
+export interface StrikethroughCellClassNames {
+  cell?: string;
+  content?: string;
+  pattern?: string;
+}
+
+export interface StrikethroughCellProps extends Omit<ComponentPropsWithoutRef<'td'>, 'children'> {
   children?: React.ReactNode;
   direction?: 'diagonal-down' | 'diagonal-up' | 'horizontal' | 'both';
   lineWeight?: 'thin' | 'medium' | 'thick';
   colSpan?: number;
   rowSpan?: number;
   as?: 'th' | 'td';
-  className?: string;
-  'aria-label'?: string;
+  classNames?: StrikethroughCellClassNames;
 }
 
-export const StrikethroughCell: React.FC<StrikethroughCellProps> = ({
+export const StrikethroughCell = forwardRef<HTMLTableCellElement, StrikethroughCellProps>(({
   children,
   direction = 'both',
   lineWeight = 'thin',
@@ -21,24 +25,29 @@ export const StrikethroughCell: React.FC<StrikethroughCellProps> = ({
   rowSpan,
   as: Component = 'td',
   className,
+  classNames,
   'aria-label': ariaLabel = 'Not applicable',
-}) => {
+  ...props
+}, ref) => {
   return (
     <Component
+      ref={ref as React.Ref<HTMLTableCellElement>}
       colSpan={colSpan}
       rowSpan={rowSpan}
       className={cn(
-        styles.strikethroughCell,
-        styles[direction],
-        styles[lineWeight],
-        className
+        'cc-strikethrough-cell',
+        `cc-strikethrough-cell--${direction}`,
+        `cc-strikethrough-cell--${lineWeight}`,
+        className,
+        classNames?.cell
       )}
       aria-label={ariaLabel}
+      {...props}
     >
-      {children && <span className={styles.content}>{children}</span>}
-      <div className={styles.strikethroughPattern} aria-hidden="true" />
+      {children && <span className={cn('cc-strikethrough-cell__content', classNames?.content)}>{children}</span>}
+      <div className={cn('cc-strikethrough-cell__pattern', classNames?.pattern)} aria-hidden="true" />
     </Component>
   );
-};
+});
 
 StrikethroughCell.displayName = 'StrikethroughCell';

@@ -1,10 +1,13 @@
 'use client';
 
-import React from 'react';
+import React, { forwardRef, ComponentPropsWithoutRef } from 'react';
 import { cn } from '../../utils';
-import styles from './DenseGrid.module.css';
 
-export interface DenseGridProps {
+export interface DenseGridClassNames {
+  grid?: string;
+}
+
+export interface DenseGridProps extends Omit<ComponentPropsWithoutRef<'div'>, 'children'> {
   children: React.ReactNode;
   /** Number of columns or template string */
   columns?: number | string;
@@ -18,10 +21,10 @@ export interface DenseGridProps {
   bordered?: boolean;
   /** Border weight */
   borderWeight?: 'thin' | 'medium' | 'thick';
-  className?: string;
+  classNames?: DenseGridClassNames;
 }
 
-export const DenseGrid: React.FC<DenseGridProps> = ({
+export const DenseGrid = forwardRef<HTMLDivElement, DenseGridProps>(({
   children,
   columns = 1,
   rows,
@@ -30,34 +33,43 @@ export const DenseGrid: React.FC<DenseGridProps> = ({
   bordered = false,
   borderWeight = 'thin',
   className,
-}) => {
-  const gridTemplateColumns = typeof columns === 'number' 
-    ? `repeat(${columns}, 1fr)` 
+  classNames,
+  ...props
+}, ref) => {
+  const gridTemplateColumns = typeof columns === 'number'
+    ? `repeat(${columns}, 1fr)`
     : columns;
 
   return (
     <div
+      ref={ref}
       className={cn(
-        styles.denseGrid,
-        collapsed && styles.collapsed,
-        bordered && styles.bordered,
-        styles[`bg${background.charAt(0).toUpperCase() + background.slice(1)}`],
-        styles[`border${borderWeight.charAt(0).toUpperCase() + borderWeight.slice(1)}`],
-        className
+        'cc-dense-grid',
+        collapsed && 'cc-dense-grid--collapsed',
+        bordered && 'cc-dense-grid--bordered',
+        `cc-dense-grid--bg-${background}`,
+        `cc-dense-grid--border-${borderWeight}`,
+        className,
+        classNames?.grid
       )}
       style={{
         gridTemplateColumns,
         ...(rows && { gridTemplateRows: rows }),
       }}
+      {...props}
     >
       {children}
     </div>
   );
-};
+});
 
 DenseGrid.displayName = 'DenseGrid';
 
-export interface DenseGridCellProps {
+export interface DenseGridCellClassNames {
+  cell?: string;
+}
+
+export interface DenseGridCellProps extends ComponentPropsWithoutRef<'div'> {
   children?: React.ReactNode;
   /** Column span */
   colSpan?: number;
@@ -84,10 +96,10 @@ export interface DenseGridCellProps {
   transform?: 'none' | 'uppercase';
   /** Font size */
   size?: 'xs' | 'sm' | 'md' | 'lg';
-  className?: string;
+  classNames?: DenseGridCellClassNames;
 }
 
-export const DenseGridCell: React.FC<DenseGridCellProps> = ({
+export const DenseGridCell = forwardRef<HTMLDivElement, DenseGridCellProps>(({
   children,
   colSpan,
   rowSpan,
@@ -104,34 +116,38 @@ export const DenseGridCell: React.FC<DenseGridCellProps> = ({
   transform = 'none',
   size = 'sm',
   className,
-}) => {
+  classNames,
+  ...props
+}, ref) => {
   return (
     <div
+      ref={ref}
       className={cn(
-        styles.cell,
-        styles[`padding${padding.charAt(0).toUpperCase() + padding.slice(1)}`],
-        styles[`align${align.charAt(0).toUpperCase() + align.slice(1)}`],
-        styles[`valign${valign.charAt(0).toUpperCase() + valign.slice(1)}`],
-        styles[`text${textColor.charAt(0).toUpperCase() + textColor.slice(1)}`],
-        styles[`weight${weight.charAt(0).toUpperCase() + weight.slice(1)}`],
-        styles[`size${size.charAt(0).toUpperCase() + size.slice(1)}`],
-        transform === 'uppercase' && styles.uppercase,
-        bordered && styles.cellBordered,
-        borderTop && styles.borderTop,
-        borderRight && styles.borderRight,
-        borderBottom && styles.borderBottom,
-        borderLeft && styles.borderLeft,
-        className
+        'cc-dense-grid__cell',
+        `cc-dense-grid__cell--padding-${padding}`,
+        `cc-dense-grid__cell--align-${align}`,
+        `cc-dense-grid__cell--valign-${valign}`,
+        `cc-dense-grid__cell--text-${textColor}`,
+        `cc-dense-grid__cell--weight-${weight}`,
+        `cc-dense-grid__cell--size-${size}`,
+        transform === 'uppercase' && 'cc-dense-grid__cell--uppercase',
+        bordered && 'cc-dense-grid__cell--bordered',
+        borderTop && 'cc-dense-grid__cell--border-top',
+        borderRight && 'cc-dense-grid__cell--border-right',
+        borderBottom && 'cc-dense-grid__cell--border-bottom',
+        borderLeft && 'cc-dense-grid__cell--border-left',
+        className,
+        classNames?.cell
       )}
       style={{
         ...(colSpan && { gridColumn: `span ${colSpan}` }),
         ...(rowSpan && { gridRow: `span ${rowSpan}` }),
       }}
+      {...props}
     >
       {children}
     </div>
   );
-};
+});
 
 DenseGridCell.displayName = 'DenseGridCell';
-

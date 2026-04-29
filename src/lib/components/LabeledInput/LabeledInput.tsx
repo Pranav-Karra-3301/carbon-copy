@@ -1,10 +1,15 @@
 'use client';
 
-import React from 'react';
+import React, { forwardRef, ComponentPropsWithoutRef } from 'react';
 import { cn } from '../../utils';
-import styles from './LabeledInput.module.css';
 
-export interface LabeledInputProps {
+export interface LabeledInputClassNames {
+  container?: string;
+  label?: string;
+  input?: string;
+}
+
+export interface LabeledInputProps extends Omit<ComponentPropsWithoutRef<'div'>, 'onChange'> {
   /** Field label */
   label: string;
   /** Current value */
@@ -27,10 +32,10 @@ export interface LabeledInputProps {
   readOnly?: boolean;
   /** onChange handler */
   onChange?: (value: string) => void;
-  className?: string;
+  classNames?: LabeledInputClassNames;
 }
 
-export const LabeledInput: React.FC<LabeledInputProps> = ({
+export const LabeledInput = forwardRef<HTMLDivElement, LabeledInputProps>(({
   label,
   value = '',
   placeholder,
@@ -43,20 +48,26 @@ export const LabeledInput: React.FC<LabeledInputProps> = ({
   readOnly = false,
   onChange,
   className,
-}) => {
+  classNames,
+  ...props
+}, ref) => {
   return (
     <div
+      ref={ref}
       className={cn(
-        styles.labeledInput,
-        styles[`layout${layout.charAt(0).toUpperCase() + layout.slice(1)}`],
-        styles[`size${size.charAt(0).toUpperCase() + size.slice(1)}`],
-        className
+        'cc-labeled-input',
+        `cc-labeled-input--layout-${layout}`,
+        `cc-labeled-input--size-${size}`,
+        className,
+        classNames?.container
       )}
+      {...props}
     >
       <label
         className={cn(
-          styles.label,
-          styles[`labelWidth${labelWidth.charAt(0).toUpperCase() + labelWidth.slice(1)}`]
+          'cc-labeled-input__label',
+          `cc-labeled-input__label--width-${labelWidth}`,
+          classNames?.label
         )}
       >
         {label}
@@ -68,15 +79,15 @@ export const LabeledInput: React.FC<LabeledInputProps> = ({
         readOnly={readOnly}
         onChange={(e) => onChange?.(e.target.value)}
         className={cn(
-          styles.input,
-          styles[`variant${variant.charAt(0).toUpperCase() + variant.slice(1)}`],
-          styles[`inputWidth${inputWidth.charAt(0).toUpperCase() + inputWidth.slice(1)}`],
-          handwritten && styles.handwritten
+          'cc-labeled-input__input',
+          `cc-labeled-input__input--variant-${variant}`,
+          `cc-labeled-input__input--width-${inputWidth}`,
+          handwritten && 'cc-labeled-input__input--handwritten',
+          classNames?.input
         )}
       />
     </div>
   );
-};
+});
 
 LabeledInput.displayName = 'LabeledInput';
-

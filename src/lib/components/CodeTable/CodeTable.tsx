@@ -1,10 +1,13 @@
 'use client';
 
-import React from 'react';
+import React, { forwardRef, ComponentPropsWithoutRef } from 'react';
 import { cn } from '../../utils';
-import styles from './CodeTable.module.css';
 
-export interface CodeTableProps {
+export interface CodeTableClassNames {
+  table?: string;
+}
+
+export interface CodeTableProps extends Omit<ComponentPropsWithoutRef<'div'>, 'children'> {
   children: React.ReactNode;
   /** Show code column */
   showCode?: boolean;
@@ -16,10 +19,10 @@ export interface CodeTableProps {
   border?: 'none' | 'rows' | 'all' | 'dotted';
   /** Compact mode */
   compact?: boolean;
-  className?: string;
+  classNames?: CodeTableClassNames;
 }
 
-export const CodeTable: React.FC<CodeTableProps> = ({
+export const CodeTable = forwardRef<HTMLDivElement, CodeTableProps>(({
   children,
   showCode = true,
   codePosition = 'left',
@@ -27,27 +30,42 @@ export const CodeTable: React.FC<CodeTableProps> = ({
   border = 'none',
   compact = true,
   className,
-}) => {
+  classNames,
+  ...props
+}, ref) => {
   return (
     <div
+      ref={ref}
       className={cn(
-        styles.codeTable,
-        styles[`code${codePosition.charAt(0).toUpperCase() + codePosition.slice(1)}`],
-        styles[`border${border.charAt(0).toUpperCase() + border.slice(1)}`],
-        compact && styles.compact,
-        !showCode && styles.hideCode,
-        !showCheckbox && styles.hideCheckbox,
-        className
+        'cc-code-table',
+        `cc-code-table--code-${codePosition}`,
+        `cc-code-table--border-${border}`,
+        compact && 'cc-code-table--compact',
+        !showCode && 'cc-code-table--hide-code',
+        !showCheckbox && 'cc-code-table--hide-checkbox',
+        className,
+        classNames?.table
       )}
+      {...props}
     >
       {children}
     </div>
   );
-};
+});
 
 CodeTable.displayName = 'CodeTable';
 
-export interface CodeTableRowProps {
+export interface CodeTableRowClassNames {
+  row?: string;
+  code?: string;
+  labelArea?: string;
+  label?: string;
+  subLabel?: string;
+  checkbox?: string;
+  checkMark?: string;
+}
+
+export interface CodeTableRowProps extends ComponentPropsWithoutRef<'div'> {
   /** Option code (e.g., ZW4, M35) */
   code?: string;
   /** Main label/description */
@@ -64,10 +82,10 @@ export interface CodeTableRowProps {
   onCheck?: (checked: boolean) => void;
   /** Border style override */
   border?: 'none' | 'bottom' | 'dotted';
-  className?: string;
+  classNames?: CodeTableRowClassNames;
 }
 
-export const CodeTableRow: React.FC<CodeTableRowProps> = ({
+export const CodeTableRow = forwardRef<HTMLDivElement, CodeTableRowProps>(({
   code,
   label,
   subLabel,
@@ -77,23 +95,29 @@ export const CodeTableRow: React.FC<CodeTableRowProps> = ({
   onCheck,
   border,
   className,
-}) => {
+  classNames,
+  ...props
+}, ref) => {
   return (
     <div
+      ref={ref}
       className={cn(
-        styles.codeTableRow,
-        border && styles[`rowBorder${border.charAt(0).toUpperCase() + border.slice(1)}`],
-        className
+        'cc-code-table__row',
+        border && `cc-code-table__row--border-${border}`,
+        className,
+        classNames?.row
       )}
+      {...props}
     >
-      {code !== undefined && <span className={styles.code}>{code}</span>}
-      <div className={styles.labelArea}>
-        <span className={styles.label}>{label}</span>
+      {code !== undefined && <span className={cn('cc-code-table__code', classNames?.code)}>{code}</span>}
+      <div className={cn('cc-code-table__label-area', classNames?.labelArea)}>
+        <span className={cn('cc-code-table__label', classNames?.label)}>{label}</span>
         {subLabel && (
           <span
             className={cn(
-              styles.subLabel,
-              styles[`subLabel${subLabelColor.charAt(0).toUpperCase() + subLabelColor.slice(1)}`]
+              'cc-code-table__sub-label',
+              `cc-code-table__sub-label--${subLabelColor}`,
+              classNames?.subLabel
             )}
           >
             {subLabel}
@@ -103,17 +127,20 @@ export const CodeTableRow: React.FC<CodeTableRowProps> = ({
       {hasCheckbox && (
         <button
           type="button"
-          className={cn(styles.checkbox, checked && styles.checked)}
+          className={cn(
+            'cc-code-table__checkbox',
+            checked && 'cc-code-table__checkbox--checked',
+            classNames?.checkbox
+          )}
           onClick={() => onCheck?.(!checked)}
           aria-checked={checked}
           role="checkbox"
         >
-          {checked && <span className={styles.checkMark}>×</span>}
+          {checked && <span className={cn('cc-code-table__check-mark', classNames?.checkMark)}>×</span>}
         </button>
       )}
     </div>
   );
-};
+});
 
 CodeTableRow.displayName = 'CodeTableRow';
-

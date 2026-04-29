@@ -1,24 +1,41 @@
 'use client';
 
-import React, { forwardRef, useId } from 'react';
+import React, { forwardRef, useId, ComponentPropsWithoutRef } from 'react';
 import { cn } from '../../utils';
-import styles from './Checkbox.module.css';
 
-export interface CheckboxProps {
+export interface CheckboxClassNames {
+  root?: string;
+  input?: string;
+  box?: string;
+  mark?: string;
   label?: string;
+}
+
+export interface CheckboxProps extends Omit<ComponentPropsWithoutRef<'input'>, 'onChange' | 'size' | 'type'> {
+  /** Label text displayed next to the checkbox */
+  label?: string;
+  /** Controlled checked state */
   checked?: boolean;
+  /** Default checked state for uncontrolled mode */
   defaultChecked?: boolean;
+  /** Callback when checked state changes */
   onChange?: (checked: boolean, event: React.ChangeEvent<HTMLInputElement>) => void;
-  disabled?: boolean;
-  name?: string;
-  value?: string;
+  /** Checkbox size */
   size?: 'sm' | 'md' | 'lg';
+  /** Style of the check mark */
   markStyle?: 'x' | 'check' | 'fill';
+  /** Position of the label relative to the checkbox */
   labelPosition?: 'left' | 'right';
-  className?: string;
-  required?: boolean;
+  /** Custom class names for sub-components */
+  classNames?: CheckboxClassNames;
+  /** ARIA label for accessibility */
   'aria-label'?: string;
+  /** ID of element that describes this checkbox */
   'aria-describedby'?: string;
+  /** ID of element containing error message */
+  'aria-errormessage'?: string;
+  /** Whether the checkbox is in an invalid state */
+  'aria-invalid'?: boolean;
 }
 
 export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(({
@@ -33,25 +50,33 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(({
   markStyle = 'x',
   labelPosition = 'right',
   className,
+  classNames,
   required = false,
   'aria-label': ariaLabel,
   'aria-describedby': ariaDescribedBy,
+  'aria-errormessage': ariaErrorMessage,
+  'aria-invalid': ariaInvalid,
+  id: providedId,
+  ...props
 }, ref) => {
-  const id = useId();
+  const generatedId = useId();
+  const id = providedId || generatedId;
 
   const handleChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     onChange?.(event.target.checked, event);
   };
 
+  const rootClasses = cn(
+    'cc-checkbox',
+    `cc-checkbox--size-${size}`,
+    labelPosition === 'left' ? 'cc-checkbox--label-left' : 'cc-checkbox--label-right',
+    disabled && 'cc-checkbox--disabled',
+    className,
+    classNames?.root
+  );
+
   return (
-    <label
-      className={cn(
-        styles.checkbox,
-        styles[labelPosition],
-        disabled && styles.disabled,
-        className
-      )}
-    >
+    <label className={rootClasses}>
       <input
         ref={ref}
         type="checkbox"
@@ -63,12 +88,22 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(({
         onChange={handleChange}
         disabled={disabled}
         required={required}
-        className={styles.input}
+        className={cn('cc-checkbox__input', classNames?.input)}
         aria-label={ariaLabel || label}
         aria-describedby={ariaDescribedBy}
+        aria-errormessage={ariaErrorMessage}
+        aria-invalid={ariaInvalid}
+        {...props}
       />
-      <span className={cn(styles.box, styles[size])} aria-hidden="true">
-        <svg className={cn(styles.mark, styles[`mark${markStyle.charAt(0).toUpperCase() + markStyle.slice(1)}`])} viewBox="0 0 16 16">
+      <span className={cn('cc-checkbox__box', classNames?.box)} aria-hidden="true">
+        <svg
+          className={cn(
+            'cc-checkbox__mark',
+            markStyle === 'fill' && 'cc-checkbox__mark--fill',
+            classNames?.mark
+          )}
+          viewBox="0 0 16 16"
+        >
           {markStyle === 'x' && (
             <>
               <line x1="3" y1="3" x2="13" y2="13" />
@@ -83,7 +118,7 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(({
           )}
         </svg>
       </span>
-      {label && <span className={styles.label}>{label}</span>}
+      {label && <span className={cn('cc-checkbox__label', classNames?.label)}>{label}</span>}
     </label>
   );
 });

@@ -1,8 +1,18 @@
-import React from 'react';
+import React, { forwardRef, ComponentPropsWithoutRef } from 'react';
 import { cn } from '../../utils';
-import styles from './PatternedField.module.css';
 
-export interface PatternedFieldProps {
+export interface PatternedFieldClassNames {
+  field?: string;
+  patternOverlay?: string;
+  content?: string;
+  mainText?: string;
+  asterisk?: string;
+  value?: string;
+  placeholder?: string;
+  subText?: string;
+}
+
+export interface PatternedFieldProps extends ComponentPropsWithoutRef<'div'> {
   children?: React.ReactNode;
   value?: string | number;
   placeholder?: string;
@@ -12,11 +22,10 @@ export interface PatternedFieldProps {
   readOnly?: boolean;
   align?: 'left' | 'center' | 'right';
   size?: 'sm' | 'md' | 'lg';
-  className?: string;
-  'aria-label'?: string;
+  classNames?: PatternedFieldClassNames;
 }
 
-export const PatternedField: React.FC<PatternedFieldProps> = ({
+export const PatternedField = forwardRef<HTMLDivElement, PatternedFieldProps>(({
   children,
   value,
   placeholder,
@@ -27,35 +36,42 @@ export const PatternedField: React.FC<PatternedFieldProps> = ({
   align = 'left',
   size = 'md',
   className,
-  'aria-label': ariaLabel,
-}) => {
+  classNames,
+  ...props
+}, ref) => {
   return (
     <div
+      ref={ref}
       className={cn(
-        styles.patternedField,
-        styles[size],
-        styles[`align${align.charAt(0).toUpperCase() + align.slice(1)}`],
-        readOnly && styles.readOnly,
-        className
+        'cc-patterned-field',
+        `cc-patterned-field--${size}`,
+        `cc-patterned-field--align-${align}`,
+        readOnly && 'cc-patterned-field--read-only',
+        className,
+        classNames?.field
       )}
-      aria-label={ariaLabel}
+      {...props}
     >
-      <div className={styles.patternOverlay} aria-hidden="true" />
-      <div className={styles.content}>
+      <div className={cn('cc-patterned-field__pattern-overlay', classNames?.patternOverlay)} aria-hidden="true" />
+      <div className={cn('cc-patterned-field__content', classNames?.content)}>
         {children ? (
           children
         ) : (
           <>
             {value !== undefined && value !== '' ? (
-              <div className={styles.mainText}>
-                {showAsterisk && <span className={styles.asterisk}>*</span>}
-                <span className={styles.value}>{value}</span>
+              <div className={cn('cc-patterned-field__main-text', classNames?.mainText)}>
+                {showAsterisk && <span className={cn('cc-patterned-field__asterisk', classNames?.asterisk)}>*</span>}
+                <span className={cn('cc-patterned-field__value', classNames?.value)}>{value}</span>
               </div>
             ) : placeholder ? (
-              <span className={styles.placeholder}>{placeholder}</span>
+              <span className={cn('cc-patterned-field__placeholder', classNames?.placeholder)}>{placeholder}</span>
             ) : null}
             {subText && (
-              <div className={cn(styles.subText, styles[subTextColor])}>
+              <div className={cn(
+                'cc-patterned-field__sub-text',
+                `cc-patterned-field__sub-text--${subTextColor}`,
+                classNames?.subText
+              )}>
                 {subText}
               </div>
             )}
@@ -64,7 +80,6 @@ export const PatternedField: React.FC<PatternedFieldProps> = ({
       </div>
     </div>
   );
-};
+});
 
 PatternedField.displayName = 'PatternedField';
-

@@ -1,28 +1,14 @@
-// Components
+// =============================================================================
+// COMPONENTS
+// =============================================================================
+
+// Tables
 export {
   VintageTable,
   VintageTableRow,
   VintageTableCell,
   VintageTableHeader,
   StrikethroughCell,
-  Checkbox,
-  FormField,
-  SectionHeader,
-  FormGrid,
-  FormGridItem,
-  FormSection,
-  YearBadge,
-  DirectionalArrow,
-  PatternedField,
-  DenseGrid,
-  DenseGridCell,
-  CompactSection,
-  OptionRow,
-  LabeledInput,
-  SubHeader,
-  FormLayout,
-  FormLayoutArea,
-  SectionTitle,
   CodeTable,
   CodeTableRow,
 } from './components';
@@ -33,48 +19,162 @@ export type {
   VintageTableCellProps,
   VintageTableHeaderProps,
   StrikethroughCellProps,
-  CheckboxProps,
-  FormFieldProps,
-  SectionHeaderProps,
-  FormGridProps,
-  FormGridItemProps,
-  FormSectionProps,
-  YearBadgeProps,
-  DirectionalArrowProps,
-  PatternedFieldProps,
-  DenseGridProps,
-  DenseGridCellProps,
-  CompactSectionProps,
-  OptionRowProps,
-  LabeledInputProps,
-  SubHeaderProps,
-  FormLayoutProps,
-  FormLayoutAreaProps,
-  SectionTitleProps,
   CodeTableProps,
   CodeTableRowProps,
 } from './components';
 
-// Design Tokens
+// Form Elements
+export {
+  Button,
+  Input,
+  Textarea,
+  Select,
+  RadioGroup,
+  Radio,
+  Switch,
+  Checkbox,
+  FormField,
+  PatternedField,
+  LabeledInput,
+  OptionRow,
+} from './components';
+
+export type {
+  ButtonProps,
+  ButtonClassNames,
+  InputProps,
+  InputClassNames,
+  TextareaProps,
+  TextareaClassNames,
+  SelectProps,
+  SelectOption,
+  SelectClassNames,
+  RadioGroupProps,
+  RadioGroupClassNames,
+  RadioProps,
+  RadioClassNames,
+  SwitchProps,
+  SwitchClassNames,
+  CheckboxProps,
+  CheckboxClassNames,
+  FormFieldProps,
+  FormFieldClassNames,
+  PatternedFieldProps,
+  LabeledInputProps,
+  OptionRowProps,
+} from './components';
+
+// Layout
+export {
+  FormGrid,
+  FormGridItem,
+  FormLayout,
+  FormLayoutArea,
+  DenseGrid,
+  DenseGridCell,
+} from './components';
+
+export type {
+  FormGridProps,
+  FormGridItemProps,
+  FormLayoutProps,
+  FormLayoutAreaProps,
+  DenseGridProps,
+  DenseGridCellProps,
+} from './components';
+
+// Sections
+export {
+  FormSection,
+  CompactSection,
+  SectionHeader,
+  SubHeader,
+  SectionTitle,
+} from './components';
+
+export type {
+  FormSectionProps,
+  CompactSectionProps,
+  SectionHeaderProps,
+  SubHeaderProps,
+  SectionTitleProps,
+} from './components';
+
+// Misc
+export {
+  YearBadge,
+  DirectionalArrow,
+} from './components';
+
+export type {
+  YearBadgeProps,
+  DirectionalArrowProps,
+} from './components';
+
+// =============================================================================
+// DESIGN TOKENS
+// =============================================================================
+
+// Legacy token exports (backwards compatible)
 export { colors, typography, spacing, borders } from './tokens';
 export type { Colors, Typography, Spacing, Borders } from './tokens';
 
-// Theme System
-export { 
-  defaultTheme, 
-  themes, 
-  generateCSSVariables 
-} from './theme';
-export type { 
-  ThemeColor, 
-  ThemeSize, 
-  ThemeVariant, 
-  ThemeFont, 
-  ThemeBorder, 
-  ThemePattern,
-  ThemeConfig,
-  ThemeName,
+// New unified token system
+export {
+  colorTokens,
+  typographyTokens,
+  spacingTokens,
+  borderTokens,
+  effectTokens,
+  zIndexTokens,
+  componentTokens,
+  tokens,
+  generateCSSVariables as generateTokenCSSVariables,
+} from './tokens';
+
+export type {
+  ColorTokens,
+  TypographyTokens,
+  SpacingTokens,
+  BorderTokens,
+  EffectTokens,
+  ZIndexTokens,
+  ComponentTokens,
+  Tokens,
+} from './tokens';
+
+// =============================================================================
+// THEME SYSTEM
+// =============================================================================
+
+export {
+  defaultTheme,
+  themes,
+  generateCSSVariables,
+  getThemeStyles,
+  ThemeProvider,
+  useTheme,
+  applyTheme,
+  getThemeClass,
 } from './theme';
 
-// Utilities
-export { cn } from './utils';
+export type {
+  ThemeColor,
+  ThemeSize,
+  ThemeVariant,
+  ThemeFont,
+  ThemeBorder,
+  ThemePattern,
+  ThemeDensity,
+  ThemeScale,
+  ThemeConfig,
+  ThemeName,
+  ThemeProviderProps,
+} from './theme';
+
+// =============================================================================
+// UTILITIES
+// =============================================================================
+
+export { cn, ccClass, bem, variant, mergeClasses } from './utils';
+export type { ClassValue } from './utils';

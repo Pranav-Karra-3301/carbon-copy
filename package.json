@@ -1,6 +1,6 @@
 {
   "name": "@prnv/carbon-copy",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "description": "Beautiful vintage form UI components for React - typewriter aesthetics, dense layouts, 1970s charm",
   "main": "./dist/index.js",
   "module": "./dist/index.mjs",
@@ -11,12 +11,18 @@
       "import": "./dist/index.mjs",
       "require": "./dist/index.js"
     },
-    "./styles.css": "./dist/index.css",
-    "./styles": "./dist/index.css",
+    "./styles.css": "./dist/styles.css",
+    "./styles": "./dist/styles.css",
+    "./base.css": "./dist/base.css",
     "./theme": {
       "types": "./dist/theme/index.d.ts",
       "import": "./dist/theme/index.mjs",
       "require": "./dist/theme/index.js"
+    },
+    "./tokens": {
+      "types": "./dist/tokens/index.d.ts",
+      "import": "./dist/tokens/index.mjs",
+      "require": "./dist/tokens/index.js"
     }
   },
   "publishConfig": {
@@ -33,25 +39,40 @@
     "build": "next build",
     "build:lib": "tsup",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "test": "vitest",
+    "test:run": "vitest run",
+    "typecheck": "tsc --noEmit"
   },
   "peerDependencies": {
     "react": ">=18.0.0",
     "react-dom": ">=18.0.0"
   },
+  "peerDependenciesMeta": {
+    "react-dom": {
+      "optional": true
+    }
+  },
   "dependencies": {
-    "next": "16.1.0",
-    "react": "19.2.3",
-    "react-dom": "19.2.3"
+    "next": "16.1.0"
   },
   "devDependencies": {
+    "@testing-library/jest-dom": "^6.9.1",
+    "@testing-library/react": "^16.3.1",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "@vitejs/plugin-react": "^5.1.2",
     "eslint": "^9",
     "eslint-config-next": "16.1.0",
+    "jsdom": "^27.3.0",
+    "postcss": "^8.4.49",
+    "postcss-import": "^16.1.0",
+    "react": "19.2.3",
+    "react-dom": "19.2.3",
     "tsup": "^8.5.1",
-    "typescript": "^5"
+    "typescript": "^5",
+    "vitest": "^2.1.0"
   },
   "keywords": [
     "react",
@@ -62,12 +83,17 @@
     "1970s",
     "retro",
     "typewriter",
-    "carbon-copy"
+    "carbon-copy",
+    "design-system"
   ],
   "author": "Pranav Karra",
   "license": "MIT",
   "repository": {
     "type": "git",
     "url": "https://github.com/Pranav-Karra-3301/carbon-copy"
+  },
+  "homepage": "https://github.com/Pranav-Karra-3301/carbon-copy#readme",
+  "bugs": {
+    "url": "https://github.com/Pranav-Karra-3301/carbon-copy/issues"
   }
 }

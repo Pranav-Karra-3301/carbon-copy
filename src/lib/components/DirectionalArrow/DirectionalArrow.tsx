@@ -1,20 +1,24 @@
-import React from 'react';
+import React, { forwardRef, ComponentPropsWithoutRef } from 'react';
 import { cn } from '../../utils';
-import styles from './DirectionalArrow.module.css';
 
-export interface DirectionalArrowProps {
-  direction?: 'left' | 'right' | 'up' | 'down';
-  size?: 'sm' | 'md' | 'lg';
-  className?: string;
-  'aria-label'?: string;
+export interface DirectionalArrowClassNames {
+  arrow?: string;
 }
 
-export const DirectionalArrow: React.FC<DirectionalArrowProps> = ({
+export interface DirectionalArrowProps extends Omit<ComponentPropsWithoutRef<'svg'>, 'children'> {
+  direction?: 'left' | 'right' | 'up' | 'down';
+  size?: 'sm' | 'md' | 'lg';
+  classNames?: DirectionalArrowClassNames;
+}
+
+export const DirectionalArrow = forwardRef<SVGSVGElement, DirectionalArrowProps>(({
   direction = 'right',
   size = 'md',
   className,
+  classNames,
   'aria-label': ariaLabel = `Arrow pointing ${direction}`,
-}) => {
+  ...props
+}, ref) => {
   const getPath = () => {
     switch (direction) {
       case 'right':
@@ -36,15 +40,22 @@ export const DirectionalArrow: React.FC<DirectionalArrowProps> = ({
 
   return (
     <svg
-      className={cn(styles.arrow, styles[direction], styles[size], className)}
+      ref={ref}
+      className={cn(
+        'cc-directional-arrow',
+        `cc-directional-arrow--${direction}`,
+        `cc-directional-arrow--${size}`,
+        className,
+        classNames?.arrow
+      )}
       viewBox={getViewBox()}
       aria-label={ariaLabel}
       role="img"
+      {...props}
     >
       <path d={getPath()} fill="currentColor" />
     </svg>
   );
-};
+});
 
 DirectionalArrow.displayName = 'DirectionalArrow';
-
