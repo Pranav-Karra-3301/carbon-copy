@@ -64,10 +64,17 @@
     "typewriter",
     "carbon-copy"
   ],
-  "author": "Pranav Karra",
+  "author": {
+    "name": "Pranav Karra",
+    "url": "https://pranavkarra.me"
+  },
   "license": "MIT",
+  "homepage": "https://carbon-copy.vercel.app",
   "repository": {
     "type": "git",
-    "url": "https://github.com/Pranav-Karra-3301/carbon-copy"
+    "url": "git+https://github.com/Pranav-Karra-3301/carbon-copy.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Pranav-Karra-3301/carbon-copy/issues"
   }
 }

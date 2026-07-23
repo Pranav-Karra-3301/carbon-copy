@@ -1,8 +1,6 @@
 # Carbon Copy
 
-A vintage 1970s-inspired form UI component library for React. Build authentic retro interfaces with the aesthetic of classic carbon copy forms.
-
-![Carbon Copy](https://raw.githubusercontent.com/Pranav-Karra-3301/carbon-copy/main/public/og-image.png)
+Carbon Copy (`@prnv/carbon-copy`) is a vintage 1970s-inspired form UI component library for React. Build authentic retro interfaces with the aesthetic of classic carbon copy forms: typewriter type, dense grids, colored section headers, and crossed-out cells. See it live at [carbon-copy.vercel.app](https://carbon-copy.vercel.app).
 
 ## Features
 
@@ -54,7 +52,7 @@ function MyForm() {
 
 ## Documentation
 
-Visit our [documentation site](https://carbon-copy.vercel.app/docs) for:
+Visit the [documentation site](https://carbon-copy.vercel.app) for:
 
 - 📚 Complete component API reference
 - 🎨 Live examples and demos
@@ -118,6 +116,8 @@ MIT © [Pranav Karra](https://github.com/Pranav-Karra-3301)
 ## Credits
 
 Inspired by vintage 1970s Chevrolet order forms and the beauty of analog documentation.
+
+Built by [Pranav Karra](https://pranavkarra.me).
 
 ---
 
